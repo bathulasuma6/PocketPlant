@@ -1,95 +1,50 @@
-﻿# PocketPlant
+# PocketPlant
 
-Android plant tracker app built for the **CIS4034-N Mobile App Development** ICA at Teesside University.
+Android app to keep a list of my houseplants. Made for the CIS4034-N Mobile App Development ICA at Teesside University.
 
-- **Student:** Suma Bathula (S3633826)
-- **Tutor:** Julien Cordry
-- **Module:** CIS4034-N Mobile App Development
-- **Status:** Sprint 1 in progress (see Sprint status below)
+- Student: Suma Bathula (S3633826)
+- Tutor: Julien Cordry
 
----
+## What works so far
 
-## What the app will do (full scope across all sprints)
+Sprint 1
+- US-01: welcome screen with the leaf logo when the app opens
+- US-02: the app moves on to the My Plants screen after 1.5 seconds
+- US-03: green theme for light and dark mode
 
-PocketPlant lets a beginner plant owner keep a list of the houseplants they own on their own phone. The user will be able to:
+Sprint 2
+- US-04: My Plants shows the saved plants, newest first
+- US-05: add a plant with a common name and a nickname
+- US-06: swipe a plant to the left to delete it, with Undo
+- US-07: plants are saved on the phone with Room and are still there after a restart
 
-- Save plants by common name and personal nickname.
-- Read care details (watering, sunlight, difficulty) pulled from the free Perenual plant catalogue.
-- See a live reading from the phone's ambient-light sensor to check if the current room is bright enough for the plant.
+Sprint 3 has not started yet.
 
-Everything stays on the device. No sign-up, no account, no cloud copy of the user's plants.
+## How the code is organised
 
----
+Kotlin, Jetpack Compose, Material 3, Navigation Compose and Room. It follows MVVM.
 
-## Sprint status
+- `screens/` the three screens (SplashScreen, MyPlantsScreen, AddPlantScreen)
+- `viewmodel/PlantsViewModel.kt` holds the plant list and the add, delete and undo actions
+- `data/PlantsRepository.kt` sits between the ViewModel and the database
+- `data/Plant.kt` and `data/local/` the Room table, DAO and database
+- `PocketPlantApp.kt` the navigation between screens
 
-### Sprint 1 (current): splash and placeholder home screen
+The app asks for no permissions and does not use the internet.
 
-- **US-01:** The user sees a welcome splash screen when the app opens and lands on an empty "My Plants" home screen.
-- **Acceptance criteria:**
-  - Splash appears within 1 second of launch.
-  - Splash shows the app name "PocketPlant" and a plant leaf icon.
-  - After 1.5 seconds the app transitions to the My Plants screen with the title "My Plants" and an empty-state message.
-- **Points:** 2
+## How to run
 
-### Sprint 2 (planned): local plant storage
+1. Open this folder in Android Studio.
+2. Wait for the Gradle sync.
+3. Press Run on an emulator or phone with Android 10 or newer.
 
-- US-04: see the list of saved plants
-- US-05: add a plant by common name and nickname
-- US-06: swipe a plant off the list with Undo
-- US-07: all storage is local; no network calls
+Or build from the command line:
 
-### Sprint 3+ (planned)
-
-Perenual plant catalogue, ambient-light sensor, settings, tests, security audit.
-
----
-
-## How to run this on an Android device or emulator
-
-Requirements:
-
-- Android Studio Ladybug or newer (AGP 8.13.2, Kotlin 2.0.21, JDK 17).
-- A device or emulator running Android 10 (API 29) or newer.
-
-Steps:
-
-1. Open this folder (`Source/PocketPlant`) in Android Studio as a project.
-2. Let Gradle sync. First sync may take a few minutes.
-3. Press the green Run button, pick a device, wait for the APK to install.
-4. The app shows the splash screen for 1.5 seconds, then the empty My Plants screen.
-
-Or from the command line:
-
-```bash
-./gradlew.bat assembleDebug
+```
+gradlew.bat assembleDebug
 ```
 
-The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+## Change note
 
----
-
-## Tech stack (locked for this sprint)
-
-- Language: Kotlin 2.0.21
-- UI: Jetpack Compose (BOM 2024.11)
-- Material 3
-- Navigation: androidx.navigation.compose 2.8.4
-- Minimum SDK: 29 (Android 10)
-- Target SDK: 36
-
-No Room, no network, no sensors yet. Those arrive in later sprints on their own feature branches.
-
----
-
-## Commit history on this sprint (newest first)
-
-Sprint 1 is built up in small commits so progression is visible:
-
-- `feat(nav): placeholder My Plants screen with splash to home navigation`
-- `feat(splash): welcome splash screen with leaf logo and tagline`
-- `feat(theme): plant-green Material 3 colour scheme and typography`
-- `chore: Android project skeleton (Gradle, Compose, Material 3)`
-- `chore: initial repo with .gitignore and README`
-
-Feature work lives on a branch named `feature/us-01-splash`. When the user story is complete, the branch is merged into `main` via a Pull Request so the review is visible on GitHub.
+28 November 2026: after tutor feedback the Sprint 1 and Sprint 2 code was simplified
+(one ViewModel, one Plant class, fewer comments). The features did not change.

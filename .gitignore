@@ -13,3 +13,4 @@ Thumbs.db
 google-services.json
 .env
 .env.*
+.kotlin/

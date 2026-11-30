@@ -1,16 +1,28 @@
 package uk.ac.tees.mad.s3633826.pocketplant.data.local
 
+import android.content.Context
 import androidx.room.Database
+import androidx.room.Room
 import androidx.room.RoomDatabase
+import uk.ac.tees.mad.s3633826.pocketplant.data.Plant
 
-/**
- * The Room database for PocketPlant. Version 1 for Sprint 2 US-04.
- *
- * When Sprint 3 adds columns (scientific_name, image_url, watering_days), the version
- * bumps to 2 and a Migration from 1 to 2 is added here.
- */
-@Database(entities = [PlantEntity::class], version = 1, exportSchema = true)
+@Database(entities = [Plant::class], version = 1, exportSchema = false)
 abstract class PocketPlantDatabase : RoomDatabase() {
 
     abstract fun plantDao(): PlantDao
+
+    companion object {
+        @Volatile
+        private var instance: PocketPlantDatabase? = null
+
+        fun getDatabase(context: Context): PocketPlantDatabase {
+            return instance ?: synchronized(this) {
+                instance ?: Room.databaseBuilder(
+                    context.applicationContext,
+                    PocketPlantDatabase::class.java,
+                    "pocketplant.db",
+                ).build().also { instance = it }
+            }
+        }
+    }
 }

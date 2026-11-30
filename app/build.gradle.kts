@@ -47,11 +47,6 @@ android {
     }
 }
 
-// Export each Room schema version to /schemas so migrations can be tracked in git later.
-ksp {
-    arg("room.schemaLocation", "$projectDir/schemas")
-}
-
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
