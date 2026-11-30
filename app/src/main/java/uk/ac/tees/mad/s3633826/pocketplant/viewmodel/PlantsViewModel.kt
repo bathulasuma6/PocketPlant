@@ -22,8 +22,8 @@ class PlantsViewModel(application: Application) : AndroidViewModel(application) 
         initialValue = emptyList(),
     )
 
-    fun addPlant(commonName: String, nickname: String) {
-        viewModelScope.launch { repository.add(commonName, nickname) }
+    fun addPlant(plant: Plant) {
+        viewModelScope.launch { repository.add(plant) }
     }
 
     fun deletePlant(plant: Plant) {

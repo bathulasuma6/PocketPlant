@@ -10,4 +10,10 @@ data class Plant(
     @ColumnInfo(name = "common_name") val commonName: String,
     val nickname: String,
     @ColumnInfo(name = "added_at") val addedAt: Long = System.currentTimeMillis(),
+    @ColumnInfo(name = "perenual_id", defaultValue = "0") val perenualId: Int = 0,
+    @ColumnInfo(name = "scientific_name", defaultValue = "") val scientificName: String = "",
+    @ColumnInfo(defaultValue = "") val watering: String = "",
+    @ColumnInfo(defaultValue = "") val sunlight: String = "",
+    @ColumnInfo(name = "care_level", defaultValue = "") val careLevel: String = "",
+    @ColumnInfo(name = "image_url", defaultValue = "") val imageUrl: String = "",
 )

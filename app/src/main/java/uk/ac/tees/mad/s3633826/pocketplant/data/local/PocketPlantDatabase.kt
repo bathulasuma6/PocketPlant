@@ -4,14 +4,28 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import uk.ac.tees.mad.s3633826.pocketplant.data.Plant
 
-@Database(entities = [Plant::class], version = 1, exportSchema = false)
+@Database(entities = [Plant::class], version = 2, exportSchema = false)
 abstract class PocketPlantDatabase : RoomDatabase() {
 
     abstract fun plantDao(): PlantDao
 
     companion object {
+        // Sprint 3 added the care info columns. Plants saved before keep their data.
+        private val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE plants ADD COLUMN perenual_id INTEGER NOT NULL DEFAULT 0")
+                val textColumns =
+                    listOf("scientific_name", "watering", "sunlight", "care_level", "image_url")
+                for (column in textColumns) {
+                    db.execSQL("ALTER TABLE plants ADD COLUMN $column TEXT NOT NULL DEFAULT ''")
+                }
+            }
+        }
+
         @Volatile
         private var instance: PocketPlantDatabase? = null
 
@@ -21,7 +35,7 @@ abstract class PocketPlantDatabase : RoomDatabase() {
                     context.applicationContext,
                     PocketPlantDatabase::class.java,
                     "pocketplant.db",
-                ).build().also { instance = it }
+                ).addMigrations(MIGRATION_1_2).build().also { instance = it }
             }
         }
     }

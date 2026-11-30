@@ -5,9 +5,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -48,6 +50,7 @@ fun MyPlantsScreen(
     onAddClick: () -> Unit,
     onDelete: (Plant) -> Unit,
     onUndo: (Plant) -> Unit,
+    onPlantClick: (Plant) -> Unit,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -91,7 +94,11 @@ fun MyPlantsScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 items(plants, key = { it.id }) { plant ->
-                    PlantRow(plant = plant, onDelete = { deleteWithUndo(plant) })
+                    PlantRow(
+                        plant = plant,
+                        onClick = { onPlantClick(plant) },
+                        onDelete = { deleteWithUndo(plant) },
+                    )
                 }
             }
         }
@@ -121,7 +128,7 @@ private fun EmptyMessage(modifier: Modifier = Modifier) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PlantRow(plant: Plant, onDelete: () -> Unit) {
+private fun PlantRow(plant: Plant, onClick: () -> Unit, onDelete: () -> Unit) {
     val dismissState = rememberSwipeToDismissBoxState(
         confirmValueChange = { value ->
             if (value == SwipeToDismissBoxValue.EndToStart) {
@@ -149,17 +156,24 @@ private fun PlantRow(plant: Plant, onDelete: () -> Unit) {
             }
         },
     ) {
-        Card(modifier = Modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text(
-                    text = plant.nickname,
-                    style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-                Text(
-                    text = plant.commonName,
-                    style = MaterialTheme.typography.bodyLarge,
-                )
+        Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+            Row(
+                modifier = Modifier.padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                PlantPhoto(url = plant.imageUrl, modifier = Modifier.size(56.dp))
+                Column {
+                    Text(
+                        text = plant.nickname,
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    Text(
+                        text = plant.commonName,
+                        style = MaterialTheme.typography.bodyLarge,
+                    )
+                }
             }
         }
     }

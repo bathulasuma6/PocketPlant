@@ -23,5 +23,20 @@
     <string name="add_plant_nickname_label">Your nickname for it</string>
     <string name="add_plant_nickname_placeholder">e.g. Monstie</string>
     <string name="add_plant_save">Save plant</string>
-    <string name="add_plant_hint">Both fields are required.</string>
+    <string name="add_plant_hint">Both fields are required. Tap the search icon to look the plant up.</string>
+    <string name="add_plant_search_cd">Search for this plant</string>
+    <string name="search_no_results">No plants found. You can still save it by hand.</string>
+    <string name="search_no_internet">No internet connection. You can still save it by hand.</string>
+    <string name="search_limit">The daily search limit is used up. You can still save it by hand.</string>
+    <string name="search_failed">The search did not work. Please try again.</string>
+    <string name="search_picked">Plant found</string>
+
+    <!-- Plant detail screen -->
+    <string name="detail_back_cd">Back to My Plants</string>
+    <string name="detail_photo_cd">Photo of the plant</string>
+    <string name="detail_watering">Watering</string>
+    <string name="detail_sunlight">Sunlight</string>
+    <string name="detail_care_level">Care level</string>
+    <string name="detail_unknown">Not known</string>
+    <string name="detail_no_info">This plant was added by hand, so it has no care info.</string>
 </resources>
