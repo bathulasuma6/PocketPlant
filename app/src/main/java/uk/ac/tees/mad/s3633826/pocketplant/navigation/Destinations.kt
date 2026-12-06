@@ -6,5 +6,9 @@ object Destinations {
     const val ADD_PLANT = "add_plant"
     const val PLANT_DETAIL = "plant/{plantId}"
 
+    const val LIGHT_METER = "plant/{plantId}/light"
+
     fun plantDetail(id: Long) = "plant/$id"
+
+    fun lightMeter(id: Long) = "plant/$id/light"
 }

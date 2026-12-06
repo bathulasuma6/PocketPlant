@@ -10,6 +10,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -27,7 +28,7 @@ import uk.ac.tees.mad.s3633826.pocketplant.data.Plant
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PlantDetailScreen(plant: Plant?, onBack: () -> Unit) {
+fun PlantDetailScreen(plant: Plant?, onBack: () -> Unit, onMeasureLight: (Plant) -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
@@ -75,8 +76,22 @@ fun PlantDetailScreen(plant: Plant?, onBack: () -> Unit) {
                 CareLine(label = stringResource(R.string.detail_sunlight), value = plant.sunlight)
                 CareLine(label = stringResource(R.string.detail_care_level), value = plant.careLevel)
             }
+            CareLine(label = stringResource(R.string.detail_light), value = lightSummary(plant))
+            Spacer(modifier = Modifier.height(8.dp))
+            Button(onClick = { onMeasureLight(plant) }, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.detail_measure_light))
+            }
         }
     }
+}
+
+@Composable
+private fun lightSummary(plant: Plant): String {
+    if (plant.lightLux < 0) return stringResource(R.string.detail_light_none)
+    val reading = stringResource(R.string.light_lux, plant.lightLux)
+    val level = lightLevelText(plant.lightLux)
+    val advice = lightAdviceText(plant.sunlight, plant.lightLux)
+    return listOfNotNull("$reading, $level", advice).joinToString("\n")
 }
 
 @Composable

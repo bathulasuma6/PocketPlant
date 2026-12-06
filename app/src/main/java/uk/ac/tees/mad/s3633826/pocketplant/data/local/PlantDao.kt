@@ -5,6 +5,7 @@ import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 import uk.ac.tees.mad.s3633826.pocketplant.data.Plant
 
@@ -17,6 +18,9 @@ interface PlantDao {
     // REPLACE so Undo can put a deleted plant back with its old id
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(plant: Plant)
+
+    @Update
+    suspend fun update(plant: Plant)
 
     @Delete
     suspend fun delete(plant: Plant)

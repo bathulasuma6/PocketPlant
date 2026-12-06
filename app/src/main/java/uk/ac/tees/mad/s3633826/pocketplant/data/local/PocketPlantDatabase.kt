@@ -8,7 +8,7 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import uk.ac.tees.mad.s3633826.pocketplant.data.Plant
 
-@Database(entities = [Plant::class], version = 2, exportSchema = false)
+@Database(entities = [Plant::class], version = 3, exportSchema = false)
 abstract class PocketPlantDatabase : RoomDatabase() {
 
     abstract fun plantDao(): PlantDao
@@ -26,6 +26,13 @@ abstract class PocketPlantDatabase : RoomDatabase() {
             }
         }
 
+        // Sprint 4 added the light reading column.
+        private val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE plants ADD COLUMN light_lux INTEGER NOT NULL DEFAULT -1")
+            }
+        }
+
         @Volatile
         private var instance: PocketPlantDatabase? = null
 
@@ -35,7 +42,7 @@ abstract class PocketPlantDatabase : RoomDatabase() {
                     context.applicationContext,
                     PocketPlantDatabase::class.java,
                     "pocketplant.db",
-                ).addMigrations(MIGRATION_1_2).build().also { instance = it }
+                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3).build().also { instance = it }
             }
         }
     }

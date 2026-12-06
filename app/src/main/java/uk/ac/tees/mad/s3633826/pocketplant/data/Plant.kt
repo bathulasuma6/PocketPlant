@@ -16,4 +16,6 @@ data class Plant(
     @ColumnInfo(defaultValue = "") val sunlight: String = "",
     @ColumnInfo(name = "care_level", defaultValue = "") val careLevel: String = "",
     @ColumnInfo(name = "image_url", defaultValue = "") val imageUrl: String = "",
+    // last light sensor reading in lux, -1 means not measured yet
+    @ColumnInfo(name = "light_lux", defaultValue = "-1") val lightLux: Int = -1,
 )

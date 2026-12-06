@@ -11,6 +11,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import uk.ac.tees.mad.s3633826.pocketplant.navigation.Destinations
 import uk.ac.tees.mad.s3633826.pocketplant.screens.AddPlantScreen
+import uk.ac.tees.mad.s3633826.pocketplant.screens.LightMeterScreen
 import uk.ac.tees.mad.s3633826.pocketplant.screens.MyPlantsScreen
 import uk.ac.tees.mad.s3633826.pocketplant.screens.PlantDetailScreen
 import uk.ac.tees.mad.s3633826.pocketplant.screens.SplashScreen
@@ -66,6 +67,22 @@ fun PocketPlantApp() {
             PlantDetailScreen(
                 plant = plants.find { it.id == plantId },
                 onBack = { navController.popBackStack() },
+                onMeasureLight = { navController.navigate(Destinations.lightMeter(it.id)) },
+            )
+        }
+        composable(
+            route = Destinations.LIGHT_METER,
+            arguments = listOf(navArgument("plantId") { type = NavType.LongType }),
+        ) { entry ->
+            val plants by viewModel.plants.collectAsStateWithLifecycle()
+            val plant = plants.find { it.id == entry.arguments?.getLong("plantId") }
+            LightMeterScreen(
+                plant = plant,
+                onBack = { navController.popBackStack() },
+                onSave = { lux ->
+                    if (plant != null) viewModel.saveLight(plant, lux)
+                    navController.popBackStack()
+                },
             )
         }
     }

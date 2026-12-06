@@ -33,4 +33,8 @@ class PlantsViewModel(application: Application) : AndroidViewModel(application) 
     fun restorePlant(plant: Plant) {
         viewModelScope.launch { repository.restore(plant) }
     }
+
+    fun saveLight(plant: Plant, lux: Int) {
+        viewModelScope.launch { repository.saveLight(plant, lux) }
+    }
 }

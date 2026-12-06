@@ -39,4 +39,23 @@
     <string name="detail_care_level">Care level</string>
     <string name="detail_unknown">Not known</string>
     <string name="detail_no_info">This plant was added by hand, so it has no care info.</string>
+    <string name="detail_light">Light where it sits</string>
+    <string name="detail_light_none">Not measured yet</string>
+    <string name="detail_measure_light">Measure light</string>
+
+    <!-- Light meter screen -->
+    <string name="light_title">Measure light</string>
+    <string name="light_back_cd">Back to the plant</string>
+    <string name="light_hint">Hold the phone next to the plant, with the screen facing the light.</string>
+    <string name="light_waiting">Waiting for the light sensor…</string>
+    <string name="light_no_sensor">This phone has no light sensor, so the light cannot be measured.</string>
+    <string name="light_lux">%1$d lux</string>
+    <string name="light_level_low">Low light</string>
+    <string name="light_level_medium">Medium light</string>
+    <string name="light_level_bright">Bright light</string>
+    <string name="light_level_very_bright">Very bright light</string>
+    <string name="light_too_dark">Too dark for this plant</string>
+    <string name="light_good">Good light for this plant</string>
+    <string name="light_too_bright">Too bright for this plant</string>
+    <string name="light_save">Save reading</string>
 </resources>

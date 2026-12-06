@@ -27,6 +27,10 @@ class PlantsRepository(
         dao.insert(plant)
     }
 
+    suspend fun saveLight(plant: Plant, lux: Int) {
+        dao.update(plant.copy(lightLux = lux))
+    }
+
     suspend fun search(query: String): List<Plant> {
         return api.search(query.trim()).data
             .map { it.toPlant() }
