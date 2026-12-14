@@ -42,6 +42,10 @@
     <string name="detail_light">Light where it sits</string>
     <string name="detail_light_none">Not measured yet</string>
     <string name="detail_measure_light">Measure light</string>
+    <string name="detail_rename_cd">Change the nickname</string>
+    <string name="rename_title">Change the nickname</string>
+    <string name="rename_save">Save</string>
+    <string name="rename_cancel">Cancel</string>
 
     <!-- Light meter screen -->
     <string name="light_title">Measure light</string>

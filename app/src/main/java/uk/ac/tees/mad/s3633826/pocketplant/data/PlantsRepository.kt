@@ -27,6 +27,12 @@ class PlantsRepository(
         dao.insert(plant)
     }
 
+    suspend fun rename(plant: Plant, nickname: String) {
+        val nick = nickname.trim()
+        if (nick.isEmpty()) return
+        dao.update(plant.copy(nickname = nick))
+    }
+
     suspend fun saveLight(plant: Plant, lux: Int) {
         dao.update(plant.copy(lightLux = lux))
     }

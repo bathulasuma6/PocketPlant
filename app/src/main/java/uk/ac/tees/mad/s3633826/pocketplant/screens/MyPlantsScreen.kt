@@ -41,7 +41,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import uk.ac.tees.mad.s3633826.pocketplant.R
+import uk.ac.tees.mad.s3633826.pocketplant.data.LightAdvice
 import uk.ac.tees.mad.s3633826.pocketplant.data.Plant
+import uk.ac.tees.mad.s3633826.pocketplant.data.lightAdvice
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -126,6 +128,22 @@ private fun EmptyMessage(modifier: Modifier = Modifier) {
     }
 }
 
+// Shows the last light reading in red when the plant is in the wrong light.
+@Composable
+private fun LightStatus(plant: Plant) {
+    val advice = lightAdvice(plant.sunlight, plant.lightLux)
+    val wrongLight = advice == LightAdvice.TOO_DARK || advice == LightAdvice.TOO_BRIGHT
+    Text(
+        text = lightAdviceText(plant.sunlight, plant.lightLux) ?: lightLevelText(plant.lightLux),
+        style = MaterialTheme.typography.labelLarge,
+        color = if (wrongLight) {
+            MaterialTheme.colorScheme.error
+        } else {
+            MaterialTheme.colorScheme.onSurfaceVariant
+        },
+    )
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun PlantRow(plant: Plant, onClick: () -> Unit, onDelete: () -> Unit) {
@@ -173,6 +191,9 @@ private fun PlantRow(plant: Plant, onClick: () -> Unit, onDelete: () -> Unit) {
                         text = plant.commonName,
                         style = MaterialTheme.typography.bodyLarge,
                     )
+                    if (plant.lightLux >= 0) {
+                        LightStatus(plant)
+                    }
                 }
             }
         }

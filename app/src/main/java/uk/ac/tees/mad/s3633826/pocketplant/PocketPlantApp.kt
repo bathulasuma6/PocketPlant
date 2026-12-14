@@ -68,6 +68,7 @@ fun PocketPlantApp() {
                 plant = plants.find { it.id == plantId },
                 onBack = { navController.popBackStack() },
                 onMeasureLight = { navController.navigate(Destinations.lightMeter(it.id)) },
+                onRename = { plant, nickname -> viewModel.renamePlant(plant, nickname) },
             )
         }
         composable(
